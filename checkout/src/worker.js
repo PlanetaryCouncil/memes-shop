@@ -56,11 +56,25 @@ export function validateLines(lines) {
     if (!p) throw new Error(`Unknown product ${l?.productId}`);
     if (!designsById[l.designId]) throw new Error(`Unknown design ${l.designId}`);
     const variant = l.variant || '';
-    if (p.variants.length ? !p.variants.includes(variant) : variant) throw new Error(`Bad size for ${p.name}`);
+    checkVariant(p, designsById[l.designId], variant);
     const qty = Number(l.qty);
     if (!Number.isInteger(qty) || qty < 1 || qty > MAX_QTY) throw new Error('Bad quantity');
     return { designId: l.designId, productId: p.id, variant, qty };
   });
+}
+
+// The shop sends "M · Black" for garments, "M" for sized items without a colour, "" for the rest.
+function checkVariant(p, d, variant) {
+  const [size, colourName, ...rest] = variant ? String(variant).split(' · ') : [''];
+  if (rest.length || (p.variants.length ? !p.variants.includes(size) : size)) throw new Error(`Bad size for ${p.name}`);
+  if (!p.garment) {
+    if (colourName !== undefined) throw new Error(`Bad colour for ${p.name}`);
+    return;
+  }
+  // Same rule as coloursFor() in js/app.js: light ink needs dark fabric, and vice versa.
+  const colour = config.garmentColours.find((c) => c.name === colourName);
+  if (!colour) throw new Error(`Pick a colour for ${p.name}: remove it from the cart and add it again`);
+  if (['dark', 'light'].includes(d.garments) && colour.tone !== d.garments) throw new Error(`${d.title} does not come in ${colour.name}`);
 }
 
 // Stripe line items = the items. Shipping + the per-order card fee = one shipping option.

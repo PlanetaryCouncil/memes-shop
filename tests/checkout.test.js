@@ -10,7 +10,7 @@ const byId = Object.fromEntries(load('products.json').map((p) => [p.id, p]));
 const env = { SHOP_ORIGIN: 'https://shop.example', STRIPE_SECRET_KEY: 'sk_test_x' };
 
 const cart = [
-  { designId: 'ctrl-c', productId: 'tshirt', variant: 'M', qty: 2 },
+  { designId: 'ctrl-c', productId: 'tshirt', variant: 'M · Black', qty: 2 },
   { designId: 'market-share', productId: 'sticker', variant: '', qty: 3 },
   { designId: 'extraction', productId: 'mug', variant: '', qty: 1 },
 ];
@@ -24,9 +24,9 @@ test('Stripe charges exactly the total the shop shows', () => {
 
 test('line items carry the breakdown and fulfilment metadata', () => {
   const p = sessionParams(cart, env);
-  assert.equal(p['line_items[0][price_data][product_data][name]'], 'Ctrl+C Is a Love Language — T-shirt (M)');
+  assert.equal(p['line_items[0][price_data][product_data][name]'], 'Ctrl+C Is a Love Language — T-shirt (M · Black)');
   assert.match(p['line_items[0][price_data][product_data][description]'], /Artist £2\.30/);
-  assert.equal(p['line_items[0][price_data][product_data][metadata][variant]'], 'M');
+  assert.equal(p['line_items[0][price_data][product_data][metadata][variant]'], 'M · Black');
   assert.equal(p['line_items[0][price_data][currency]'], 'gbp');
   assert.equal(p.mode, 'payment');
   assert.match(p.success_url, /\{CHECKOUT_SESSION_ID\}/);
@@ -43,6 +43,19 @@ test('validation rejects tampering', () => {
   // A client-sent price is simply dropped.
   assert.deepEqual(validateLines([{ designId: 'ctrl-c', productId: 'mug', qty: 1, unit_amount: 1 }]),
     [{ designId: 'ctrl-c', productId: 'mug', variant: '', qty: 1 }]);
+});
+
+test('every size and colour the shop offers can be bought; mismatched colours cannot', () => {
+  for (const d of load('designs.json')) for (const p of Object.values(byId).filter((x) => x.garment)) for (const c of config.garmentColours) {
+    const offered = !['dark', 'light'].includes(d.garments) || c.tone === d.garments;
+    for (const size of p.variants) {
+      const buy = () => validateLines([{ designId: d.id, productId: p.id, variant: `${size} · ${c.name}`, qty: 1 }]);
+      if (offered) assert.doesNotThrow(buy); else assert.throws(buy, /does not come in/);
+    }
+  }
+  assert.throws(() => validateLines([{ designId: 'ctrl-c', productId: 'tshirt', variant: 'M', qty: 1 }]), /colour/);
+  assert.throws(() => validateLines([{ designId: 'ctrl-c', productId: 'tshirt', variant: 'M · Lava', qty: 1 }]), /colour/);
+  assert.throws(() => validateLines([{ designId: 'ctrl-c', productId: 'mug', variant: ' · Black', qty: 1 }]), /colour/);
 });
 
 test('form encoding flattens arrays the way Stripe expects', () => {

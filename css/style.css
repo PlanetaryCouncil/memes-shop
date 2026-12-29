@@ -130,5 +130,5 @@ td small { color: var(--muted); }
   .design { grid-template-columns: 1fr; }
   .mock { position: static; }
   .nav { gap: 10px; }
-  .brand { font-size: 1.1rem; }
+  .brand { font-size: 1rem; line-height: 1.05; white-space: normal; max-width: 8em; }
 }

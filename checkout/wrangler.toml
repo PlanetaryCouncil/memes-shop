@@ -4,8 +4,8 @@ compatibility_date = "2026-09-01"
 
 [vars]
 # Where the shop is served from (exact origin, no trailing slash) and its path.
-SHOP_ORIGIN = "https://planetarycouncil.github.io"
-SHOP_PATH = "/memes-shop/"
+SHOP_ORIGIN = "https://memes.moneyfromthefuture.com"
+SHOP_PATH = "/"
 SHIP_COUNTRIES = "GB"
 
 # Secret (never commit): npx wrangler secret put STRIPE_SECRET_KEY

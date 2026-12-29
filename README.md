@@ -1,4 +1,6 @@
-# Memes Shop
+# Memes From The Future
+
+Live at https://memes.moneyfromthefuture.com
 
 **The meme is free. The atoms cost money. Here's exactly how much.**
 
@@ -11,11 +13,16 @@ shows that receipt.
 
 ```sh
 npm start      # serves on http://localhost:8080 (needs python3)
-npm test       # pricing tests (node >= 20)
+npm test       # pricing tests (node >= 22)
 ```
 
-No build step, no dependencies, no trackers, no third-party requests. Deploys anywhere that serves
-static files (GitHub Pages, Netlify, Cloudflare Pages).
+No build step, no dependencies, no trackers, no third-party requests.
+
+## Deploy
+
+`main` is the only branch that matters. Push to it and the live site follows within about five minutes:
+a small Cloudflare Worker (`site/`) serves `index.html`, `css/`, `js/`, `data/` and `memes/` from this repo.
+There is no other deploy step, and failing tests do not block it, so run `npm test` before pushing.
 
 ## How prices work
 
@@ -56,7 +63,7 @@ category or image file.
 - **Card fee** (1.5% + 20p) is a placeholder for a typical UK card rate. Use your processor's actual rate.
 - **Checkout is built but off** (`checkoutLive: false`) until the Stripe Worker is deployed: see
   [`checkout/README.md`](checkout/README.md).
-- **Artist** is "House (placeholder)" on all six starter designs, which were made for this repo.
+- **Artist** is "House (placeholder)" on the six Abundance starter designs, which were made for this repo.
 - **Meme SVGs use live text**, so they render in whatever fonts the viewer has. Convert text to outlines
   before sending to a printer.
 

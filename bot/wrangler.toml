@@ -5,8 +5,7 @@ compatibility_flags = ["nodejs_compat"]
 
 [vars]
 GITHUB_REPO = "PlanetaryCouncil/memes-shop"
-# Switch to "main" once main exists.
-GITHUB_BRANCH = "claude/blissful-ramanujan-hb53wh"
+GITHUB_BRANCH = "main"
 
 # Secrets (set with `npx wrangler secret put NAME`, never commit them):
 #   TELEGRAM_TOKEN    from @BotFather

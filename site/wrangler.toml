@@ -1,0 +1,8 @@
+name = "memes-shop"
+main = "src/worker.js"
+compatibility_date = "2026-09-01"
+workers_dev = false
+routes = [{ pattern = "memes.moneyfromthefuture.com", custom_domain = true }]
+
+[vars]
+SOURCE = "https://raw.githubusercontent.com/PlanetaryCouncil/memes-shop/main"

@@ -96,6 +96,8 @@ function viewShop() {
     <p>Every design here is free to download, copy, remix and spread. If you want it on a thing,
       you pay what the thing costs to make and ship, plus ${pct(config.artistShareOfProduction)} of the
       making cost to the artist. Every price shows its receipt. <a href="#/ledger">Read the ledger →</a></p>
+    <p>The <a href="https://moneyfromthefuture.com/">canvases</a> are scarce. The memes are not.
+      Or make your own <a href="https://popart.moneyfromthefuture.com/">pop art</a>.</p>
   </section>
   ${categoryNav()}
   ${categories.map((c) => `
