@@ -48,7 +48,7 @@ its "extra item" rate.
 | Designs, artist credit, licence, category | `data/designs.json` + an image in `memes/` |
 | Categories (name, tagline, order on the page) | `data/categories.json` |
 
-To add a meme: drop an SVG (square, 1000×1000 viewBox works best) into `memes/` and add an entry to
+To add a meme: drop an image (WebP or PNG, transparent background if it goes on fabric) into `memes/` and add an entry to
 `data/designs.json`. It appears on every product automatically.
 
 To add a category: add an entry to `data/categories.json` (order in the file = order on the page), then set
@@ -63,9 +63,6 @@ category or image file.
 - **Card fee** (1.5% + 20p) is a placeholder for a typical UK card rate. Use your processor's actual rate.
 - **Checkout is built but off** (`checkoutLive: false`) until the Stripe Worker is deployed: see
   [`checkout/README.md`](checkout/README.md).
-- **Artist** is "House (placeholder)" on the six Abundance starter designs, which were made for this repo.
-- **Meme SVGs use live text**, so they render in whatever fonts the viewer has. Convert text to outlines
-  before sending to a printer.
 
 ## Open questions (the actual business model)
 
