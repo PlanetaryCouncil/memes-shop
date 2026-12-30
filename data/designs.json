@@ -1,5 +1,16 @@
 [
   {
+    "id": "explicit-confirmation",
+    "title": "Explicit Confirmation",
+    "category": "moonshots",
+    "file": "memes/moonshots/explicit-confirmation.webp",
+    "garments": "dark",
+    "bg": "#000",
+    "artist": "Marsita The Ultra",
+    "license": "CC BY-SA 4.0",
+    "blurb": "The world would be less at risk of extinction from AI if, by default, any irreversible action required explicit confirmation."
+  },
+  {
     "id": "moonshots-profitable",
     "title": "Not All Moonshots Need to Be Immediately Profitable",
     "category": "moonshots",
